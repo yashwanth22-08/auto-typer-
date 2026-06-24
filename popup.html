@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AutoType Pro</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-left">
+        <div class="logo">⌨️</div>
+        <div class="header-title">
+          <h1>AutoType Pro</h1>
+          <span class="version">v1.1.0</span>
+        </div>
+      </div>
+      <div class="status-badge" id="statusBadge">
+        <span class="status-dot"></span>
+        <span class="status-text">Disabled</span>
+      </div>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="editor">✏️ Editor</button>
+      <button class="tab" data-tab="settings">⚙️ Settings</button>
+    </nav>
+
+    <!-- Editor Tab -->
+    <section class="tab-content active" id="tab-editor">
+      <div class="editor-section">
+        <label class="field-label">Code / Text Snippet</label>
+        <div class="textarea-wrapper">
+          <textarea id="snippetText" placeholder="Paste your code here with correct indentation...&#10;&#10;Example:&#10;#include <stdio.h>&#10;int main() {&#10;    printf(&quot;Hello&quot;);&#10;    return 0;&#10;}" spellcheck="false"></textarea>
+          <div class="char-count"><span id="charCount">0</span> chars · <span id="lineCount">0</span> lines</div>
+        </div>
+      </div>
+      <div class="code-mode-bar">
+        <div class="code-mode-left">
+          <label class="toggle-switch compact">
+            <input type="checkbox" id="codeModeToggle" checked>
+            <span class="toggle-slider"></span>
+          </label>
+          <span class="code-mode-label">Code Mode</span>
+        </div>
+        <div class="code-mode-right">
+          <span class="indent-info" id="indentInfo">Spaces: 4</span>
+        </div>
+      </div>
+      <div class="actions">
+        <button class="btn btn-primary" id="btnSave">💾 Save</button>
+        <button class="btn btn-secondary" id="btnClear">🗑️ Clear</button>
+        <button class="btn btn-success" id="btnToggle">
+          <span class="toggle-text">▶ Enable</span>
+        </button>
+      </div>
+      <div class="shortcut-hint">
+        ℹ️ Press <kbd>Shift</kbd>+<kbd>A</kbd>+<kbd>S</kbd> on any page to start/stop typing
+      </div>
+      <div class="compatibility-hint">
+        🎯 Works with <strong>SkillRack</strong>, Ace Editor, CodeMirror, and regular text fields
+      </div>
+    </section>
+
+    <!-- Settings Tab -->
+    <section class="tab-content" id="tab-settings">
+      <div class="settings-group">
+        <h3 class="group-title">Typing Behavior</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="typingSpeed">Typing Speed</label>
+            <span class="setting-desc">Delay between keystrokes (ms)</span>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="typingSpeed" min="10" max="200" value="40" step="5">
+            <span class="range-value" id="typingSpeedValue">40ms</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="startDelay">Start Delay</label>
+            <span class="setting-desc">Wait before typing begins (ms)</span>
+          </div>
+          <div class="setting-control">
+            <input type="range" id="startDelay" min="0" max="3000" value="500" step="100">
+            <span class="range-value" id="startDelayValue">500ms</span>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="loopMode">Loop Mode</label>
+            <span class="setting-desc">Repeat typing continuously</span>
+          </div>
+          <div class="setting-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="loopMode">
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="humanize">Humanize Typing</label>
+            <span class="setting-desc">Add random speed variation</span>
+          </div>
+          <div class="setting-control">
+            <label class="toggle-switch">
+              <input type="checkbox" id="humanize" checked>
+              <span class="toggle-slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="group-title">Code Settings</h3>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="indentStyle">Indent Style</label>
+            <span class="setting-desc">Spaces or tabs for indentation</span>
+          </div>
+          <div class="setting-control">
+            <select id="indentStyle" class="select-control">
+              <option value="spaces">Spaces</option>
+              <option value="tabs">Tabs</option>
+            </select>
+          </div>
+        </div>
+        <div class="setting-item">
+          <div class="setting-info">
+            <label for="indentSize">Indent Size</label>
+            <span class="setting-desc">Number of spaces per indent level</span>
+          </div>
+          <div class="setting-control">
+            <select id="indentSize" class="select-control">
+              <option value="2">2</option>
+              <option value="4" selected>4</option>
+              <option value="8">8</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="group-title">Data Management</h3>
+        <div class="data-actions">
+          <button class="btn btn-outline" id="btnExport">📤 Export Config</button>
+          <button class="btn btn-outline" id="btnImport">📥 Import Config</button>
+          <input type="file" id="fileImport" accept=".json" style="display:none;">
+        </div>
+      </div>
+    </section>
+
+    <div class="toast" id="toast">
+      <span class="toast-message"></span>
+    </div>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
